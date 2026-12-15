@@ -55,13 +55,13 @@ def test_average_temperature_regular_values():
     ]
 
     assert average_temperature(measurements, "Köln") == 15.0
-    with pytest.average_temperature(ValueError):
+    with pytest.raises(ValueError):
         assert average_temperature(measurements,"köln")
-    with pytest.average_temperature(ValueError):
+    with pytest.raises(ValueError):
         assert average_temperature(measurements, "düsseldorf")
-    with pytest.average_temperature(ValueError):
+    with pytest.raises(ValueError):
         assert average_temperature(measurements, "paris")
-    with pytest.average_temperature(ValueError):
+    with pytest.raises(ValueError):
         assert average_temperature(measurements, "london")   
     assert average_temperature(measurements, "Düsseldorf") == 10.0
 
