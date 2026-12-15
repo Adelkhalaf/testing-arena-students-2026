@@ -51,9 +51,19 @@ def test_average_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
         ("Köln", 720, 20.0),
+        ("Düsseldorf", 800, 10.0),
     ]
 
     assert average_temperature(measurements, "Köln") == 15.0
+    with pytest.average_temperature(ValueError):
+        assert average_temperature(measurements,"köln")
+    with pytest.average_temperature(ValueError):
+        assert average_temperature(measurements, "düsseldorf")
+    with pytest.average_temperature(ValueError):
+        assert average_temperature(measurements, "paris")
+    with pytest.average_temperature(ValueError):
+        assert average_temperature(measurements, "london")   
+    assert average_temperature(measurements, "Düsseldorf") == 10.0
 
 
 def test_hottest_measurement_with_unique_maximum():
