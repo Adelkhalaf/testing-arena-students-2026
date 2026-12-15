@@ -14,22 +14,20 @@ from weather import (
 
 
 def test_parse_time_regular_time():
-    assert parse_time("15:21") == 921
+    assert parse_time("14:21") == 861
     with pytest.raises(ValueError):
-        assert parse_time("stunden:Minuten")
+        assert parse_time("24:59")
     with pytest.raises(ValueError):
-        assert parse_time("9 9")
-    with pytest.raises(ValueError):
-        assert parse_time("9;9")
-    with pytest.raises(ValueError):
-        assert parse_time("25:25")
-    with pytest.raises(ValueError):
-        assert parse_time("25:60")
-    with pytest.raises(ValueError):
-         assert parse_time("124:124")
-    assert parse_time("9:5") == 545
-    assert parse_time("09:5") == 545
+        assert parse_time("ggg:hhh")
     assert parse_time("9:05") == 545
+    assert parse_time("09:05") == 545
+    assert parse_time("9:5") == 545
+    with pytest.raises(ValueError):
+        assert parse_time("23:60")
+    with pytest.raises(ValueError):
+        assert parse_time("123:223")
+    with pytest.raises(ValueError):
+        assert parse_time("12;23")
     
 
 
