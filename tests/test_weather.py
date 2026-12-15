@@ -3,7 +3,7 @@
 These tests deliberately cover only ordinary examples. They show how pytest works,
 but they are not a sufficient test suite for the specification in SPECIFICATION.md.
 """
-
+import pytest
 from weather import (
     average_temperature,
     filter_by_temperature,
@@ -14,7 +14,9 @@ from weather import (
 
 
 def test_parse_time_regular_time():
-    assert parse_time("14:21") == 862
+    assert parse_time("15:21") == 921
+    with pytest.raises(ValueError):
+        parse_time("stunden:Minuten")
 
 
 def test_parse_measurement_regular_line():
@@ -50,3 +52,5 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+
